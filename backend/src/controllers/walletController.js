@@ -1,4 +1,4 @@
-const { readDatabase, resetDatabase } = require('../services/walletService');
+const { readDatabase } = require('../services/walletService');
 const { resetSession } = require('../services/sessionStore');
 const { getExchangeRate } = require('../config/exchangeRate');
 const { DEFAULT_SESSION_ID } = require('../config/providers');
@@ -46,9 +46,8 @@ function resetHandler(req, res) {
     try {
         const sessionId = req.headers['x-session-id'] || req.body?.sessionId || DEFAULT_SESSION_ID;
         resetSession(sessionId);
-        resetDatabase();
-        console.log(`🔄 [Session "${sessionId}" history, pending state, and wallet database reset to defaults]`);
-        res.json({ status: 'Conversation history and database reset successful', sessionId });
+        console.log(`🔄 [Session "${sessionId}" conversation memory cleared (database unchanged)]`);
+        res.json({ status: 'Conversation history cleared successfully (database unchanged)', sessionId });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

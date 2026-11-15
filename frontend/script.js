@@ -4012,16 +4012,13 @@ async function startNewChat() {
     userInput.focus();
   }
 
-  // Clear server session memory and pending operations
-  const resetSessionId = getOrCreateSessionId();
-  fetch('/api/reset', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Session-Id': resetSessionId
-    },
-    body: JSON.stringify({ sessionId: resetSessionId })
-  }).catch(() => { });
+  // Rotate session ID for a fresh conversation while strictly preserving all database records and wallet balances
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.removeItem('vi_session_id');
+      getOrCreateSessionId();
+    }
+  } catch (_) { }
 
   setTimeout(() => {
     window.dispatchEvent(new Event('resize'));
