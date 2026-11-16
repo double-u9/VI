@@ -117,7 +117,7 @@ Deploying generative AI directly into banking or payment applications poses seve
 
 <br/><br/>
 
-[![THE FULL DEMO](https://img.shields.io/badge/YouTube-THE%20FULL%20DEMO-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/_j8VTApsbYo)
+[![CLICK FOR THE FULL DEMO](https://img.shields.io/badge/YouTube-CLICK%20FOR%20THE%20FULL%20DEMO-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/_j8VTApsbYo)
 
 <p align="center">
   <sub>🎬 <strong>فاي (VI) في العمل:</strong> استعراض تفاعلي متكامل لسداد الفواتير، التحويلات المالية عبر السلايدر، المحفظة السريعة الجانبية، الصوت العصبي ومولد النغمات الإجرائي، ومحرك SQLite الموثوق.</sub>
