@@ -24,6 +24,30 @@
 
 ---
 
+## 👨‍💻 Author & Contact Information
+
+<div align="center">
+
+### **Mohammed Firas Thamer**
+*Lead Architect & AI Systems Developer*
+
+[![Email](https://img.shields.io/badge/Email-mohammedfiras9sep%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mohammedfiras9sep@gmail.com)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Connect%20on%20WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/9647739668784)
+[![Phone](https://img.shields.io/badge/Phone-%2B964_773_966_8784-0284c7?style=for-the-badge)](tel:+9647739668784)
+
+<br/>
+
+| Channel | Contact Details |
+| :--- | :--- |
+| **👤 Full Name** | **Mohammed Firas Thamer** |
+| **📧 Email** | [`mohammedfiras9sep@gmail.com`](mailto:mohammedfiras9sep@gmail.com) |
+| **📱 Phone No.** | [`+964 773 966 8784`](tel:+9647739668784) |
+| **💬 Direct WhatsApp** | [wa.me/9647739668784](https://wa.me/9647739668784) |
+
+</div>
+
+---
+
 ## 📑 Table of Contents
 
 <details open>
@@ -31,6 +55,7 @@
 
 | Section | Focus Area |
 | :--- | :--- |
+| [👨‍💻 Author & Contact Information](#-author--contact-information) | Lead Architect & AI Systems Developer profile & direct contact channels |
 | [🌟 Executive Summary & Vision](#-executive-summary--vision) | Architectural philosophy, problem space, and the 7 zero-trust financial pillars |
 | [🎥 Interactive Demo Walkthrough](#-interactive-demo-walkthrough) | Visual walkthrough of multi-model switching, confirmation cards, slide-to-confirm, and voice flow |
 | [🏗️ System Architecture & Data Flow](#️-system-architecture--data-flow) | High-level Mermaid diagram, tier-by-tier deep dive, and request lifecycle |
@@ -1585,30 +1610,6 @@ Each tab generates a distinct session UUID stored in `sessionStorage` and transm
 - [ ] QR code scanning for in-store merchant POS payments.
 - [ ] Open Banking API connectors adhering to Central Bank of Iraq (CBI) standards.
 - [ ] Automated PDF transaction receipt export.
-
----
-
-### 👨‍💻 Author & Contact Information
-
-<div align="center">
-
-### **Mohammed Firas Thamer**
-*Lead Architect & AI Systems Developer*
-
-[![Email](https://img.shields.io/badge/Email-mohammedfiras9sep%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mohammedfiras9sep@gmail.com)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Connect%20on%20WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/9647739668784)
-[![Phone](https://img.shields.io/badge/Phone-%2B964_773_966_8784-0284c7?style=for-the-badge)](tel:+9647739668784)
-
-<br/>
-
-| Channel | Contact Details |
-| :--- | :--- |
-| **👤 Full Name** | **Mohammed Firas Thamer** |
-| **📧 Email** | [`mohammedfiras9sep@gmail.com`](mailto:mohammedfiras9sep@gmail.com) |
-| **📱 Phone No.** | [`+964 773 966 8784`](tel:+9647739668784) |
-| **💬 Direct WhatsApp** | [wa.me/9647739668784](https://wa.me/9647739668784) |
-
-</div>
 
 ---
 
