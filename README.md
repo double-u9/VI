@@ -934,10 +934,14 @@ Ensure Node.js and Git are installed:
 
 | Prerequisite | Minimum Version | Recommended | Verification Command |
 | :--- | :--- | :--- | :--- |
-| **Node.js** | `v18.0.0` | `v20.x LTS` or higher | `node -v` |
+| **Node.js** | `v18.0.0` | `v20.x / v22.x LTS` (Do NOT use bleeding-edge v23+ / v26 to avoid node-gyp C++ build errors) | `node -v` |
 | **npm** | `v9.0.0` | `v10.x` or higher | `npm -v` |
 | **Git** | `v2.30+` | Latest stable | `git --version` |
 | **Browser** | Chromium-based | Chrome / Edge / Brave | Required for Web Speech API (`ar-IQ`) & Web Audio |
+
+> [!WARNING]
+> **Windows C++ Build Tools (`better-sqlite3`):**  
+> Always use an active **Node.js LTS** release (such as v20 or v22). Using uncompiled bleeding-edge versions (e.g. v23+ / v26) requires local compilation via `node-gyp` and will fail during `npm install` unless Visual Studio C++ Desktop Build Tools are installed.
 
 ```bash
 node -v
