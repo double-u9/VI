@@ -98,10 +98,12 @@
     $('#replyText').textContent = r.reply;
     var old = rep.querySelector('.go'); if (old) old.remove();
     if (r.stage === 'transfer' || r.stage === 'bills') {
-      setOp(r.stage === 'transfer' ? { kind: 'transfer', to: r.to, amount: r.amount } : { kind: 'bills', bills: r.bills });
+      var nop = r.stage === 'transfer' ? { kind: 'transfer', to: r.to, amount: r.amount } : { kind: 'bills', bills: r.bills };
+      if (fromUser) setOp(nop);
       var go = document.createElement('a'); go.className = 'btn go'; go.href = '#slide'; go.textContent = 'اسحب للتأكيد'; rep.appendChild(go);
+      go.addEventListener('click', function () { stopDemo(); setOp(nop); });
     }
-    if (r.stage === 'cancel') clearOp();
+    if (r.stage === 'cancel' && fromUser) clearOp();
     if (/TRANSACTIONS|CONTACTS/.test(r.intent || '')) { var g2 = document.createElement('a'); g2.className = 'btn ghost go'; g2.href = '#ledger'; g2.textContent = 'الدفتر'; rep.appendChild(g2); }
     var cands = $('#cands'); cands.innerHTML = '';
     r.candidates.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = (i + 1) + '. ' + p.label + ' (' + p.alias + ')'; b.addEventListener('click', function () { stopDemo(); setSay('دز ' + (r.amount ? amountWords(r.amount) + ' ل' : 'ل') + p.label); }); cands.appendChild(b); });
@@ -178,7 +180,9 @@
       sTimer = setTimeout(step, reduce ? 0 : 70);
     })();
     function paint() {
-      sRaw.innerHTML = esc(raw).replace(/&lt;&lt;&lt;(END_)?DB_ACTION&gt;&gt;&gt;/g, function (m) { return '<span class="tag">' + m + '</span>'; });
+      var e = esc(raw), a = e.indexOf('&lt;&lt;&lt;DB_ACTION'), z, ce = 'END_DB_ACTION&gt;&gt;&gt;';
+      if (a >= 0) { z = e.indexOf(ce, a); z = z < 0 ? e.length : z + ce.length; e = e.slice(0, a) + '<span class="iso" dir="ltr">' + e.slice(a, z) + '</span>' + e.slice(z); }
+      sRaw.innerHTML = e.replace(/&lt;&lt;&lt;(END_)?DB_ACTION&gt;&gt;&gt;/g, function (m) { return '<span class="tag">' + m + '</span>'; });
       sScr.textContent = shown.replace(/\s+/g, ' ');
     }
   }
