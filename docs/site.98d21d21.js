@@ -132,7 +132,7 @@
   }
   say.addEventListener('focus', stopDemo);
   say.addEventListener('pointerdown', stopDemo);
-  if (demo) dTimer = setTimeout(typeNext, 700); else setSay(PHRASES[0]);
+  if (demo) dTimer = setTimeout(typeNext, 700); else setTimeout(function () { setSay(PHRASES[0]); }, 0);
 
   // voice in (Web Speech, like the project) and voice out
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('#mic');
@@ -327,6 +327,9 @@
   // ---------- reveal + copy ----------
   if ('IntersectionObserver' in window && !reduce) { var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' }); $$('.reveal').forEach(function (el) { ro.observe(el); }); }
   else $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  // fast scroll or anchor jump: anything already passed shows at once
+  function sweep() { var h = innerHeight; $$('.reveal:not(.in)').forEach(function (el) { if (el.getBoundingClientRect().top < h) el.classList.add('in'); }); }
+  addEventListener('scroll', sweep, { passive: true }); addEventListener('hashchange', sweep); addEventListener('load', sweep); sweep();
   $('#copy').addEventListener('click', function () { var s = 'git clone https://github.com/double-u9/VI.git\ncd VI\nnpm install\ncp .env.example .env\nnpm start'; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { $('#copy').textContent = 'انتسخ'; }, function () { $('#copy').textContent = 'ما انتسخ'; }); });
 
   setOp({ kind: 'transfer', to: V.wallet().contacts[4], amount: 50000 });
