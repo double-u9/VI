@@ -297,5 +297,5 @@ footer .honest{color:var(--text);font-size:16px}
   .marq{animation:none;flex-wrap:wrap;white-space:normal;width:auto;padding:0 var(--pad)}
 }
 
-.pane pre .iso{unicode-bidi:isolate;direction:ltr;display:inline-block;text-align:left;max-width:100%}
+.pane pre .iso{unicode-bidi:isolate;direction:ltr;display:block;text-align:left;margin:6px 0;word-break:break-all}
 #cAmt strong,.cell strong.num{white-space:nowrap}
