@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فاي من جوه · VI</title>
+<meta name="description" content="شلون فاي يفهم جملة عراقية: المصنّف المحلي، القواعد، الموافقة بخطوتين، دلو الطلبات، وتبديل الموديلات. جرّب المصنّف بالمتصفح.">
+<meta name="theme-color" content="#04100c">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="فاي من جوه · VI">
+<meta property="og:description" content="مصنّف نوايا يشتغل بأقل من جزء من الثانية، بدون إنترنت، ويفهم «طيرلي» و«شمرلي».">
+<meta property="og:image" content="https://double-u9.github.io/VI/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/alex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="bar solid" id="bar">
+  <a class="brand" href="./" aria-label="فاي، الصفحة الرئيسية"><img src="img/knot.webp" alt="" width="34" height="34"><b>فاي</b><small>VI</small></a>
+  <nav aria-label="أقسام">
+    <a class="hide-s" href="#lab">المصنّف</a>
+    <a class="hide-s" href="#bucket">الدلو</a>
+    <a href="./">جرّبه</a>
+  </nav>
+</header>
+<main id="main">
+<section style="padding-top:120px">
+  <div class="wrap">
+    <p class="label">how it works</p>
+    <h1 class="giant">من جوه.</h1>
+    <p class="lead muted">جملة وحدة، من الكيبورد لحد الدفتر. كل خطوة هنا موجودة بملف حقيقي بالمشروع.</p>
+    <ol class="pipe" id="pipe">
+      <li><i>01</i><b>تنظيف الأرقام والحروف</b><span>٥٠ تصير 50، والألف والياء والتاء المربوطة تتوحد. <code class="num">normalizeArabic</code></span></li>
+      <li><i>02</i><b>المبلغ المحچي</b><span>"مليونين ونص" و"ميتين وخمسين ألف" تصير أرقام صحيحة. <code class="num">extractAmount</code></span></li>
+      <li><i>03</i><b>القواعد أول</b><span>إلغاء، موافقة، فواتير، تحويل، إضافة شخص. القاعدة الواضحة تفوز. <code class="num">nlpRouter.js</code></span></li>
+      <li><i>04</i><b>المصنّف المحلي</b><span>إذا القواعد ما حسمت، n-grams وتشابه جيب التمام، وعتبة ثقة 0.82. <code class="num">semanticClassifier.js</code></span></li>
+      <li><i>05</i><b>الموديل يرد</b><span>محلي على LM Studio أو Ollama، أو سحابي، والجواب يجي بث (SSE).</span></li>
+      <li><i>06</i><b>العلامة تنكص</b><span>DB_ACTION تنمسك بنافذة منزلقة وما توصل للشاشة. <code class="num">streamParser.js</code></span></li>
+      <li><i>07</i><b>تحضير، مو تنفيذ</b><span>العملية تنحفظ بالذاكرة وتنتظر سحب فوك 0.88 أو موافقة صريحة.</span></li>
+      <li><i>08</i><b>معاملة وحدة</b><span>SQLite بوضع WAL، فحص الرصيد، معرّف فريد، وسجل تدقيق. <code class="num">sqliteDb.js</code></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="flood lime" id="lab" aria-labelledby="lab-h">
+  <div class="wrap">
+    <p class="label">semantic classifier · offline</p>
+    <h2 class="big" id="lab-h">جرّب المصنّف.</h2>
+    <p class="lead">هذا نفس الكود مال المشروع، منقول للمتصفح: كلمات وأزواج كلمات وقطع من 3 و4 حروف، كلها بمتجه واحد، وتنقارن ويا جمل عراقية جاهزة لكل نية.</p>
+    <div class="lab">
+      <div>
+        <label class="sr" for="q">اكتب جملة</label>
+        <input id="q" value="طيرلي خمسين الف لسيف" autocomplete="off" spellcheck="false">
+        <div class="chips" id="qChips" style="margin-inline:0;padding-inline:0"></div>
+        <div class="scores" id="scores"></div>
+        <p class="thr" id="thr"></p>
+      </div>
+      <div>
+        <p class="picker-title">الخصائص اللي طلعت من جملتك (<span id="fc">0</span>)</p>
+        <div class="feats" id="feats"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bucket" aria-labelledby="b-h">
+  <div class="wrap">
+    <p class="label">token bucket · 30 / min</p>
+    <h2 class="big" id="b-h">دلو الطلبات.</h2>
+    <p class="lead muted">كل تبويب إله معرّف جلسة خاص. الدلو بيه 30 توكن ويتعبى 30 بالدقيقة. اضغط بسرعة وشوف شوكت يكول 429.</p>
+    <div class="bucket" id="bk" aria-hidden="true"></div>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="one" type="button">ابعث طلب</button><button class="btn ghost" id="burst" type="button">رشقة 40 طلب</button></p>
+    <div class="hdrs" id="hdrs" aria-live="polite">X-RateLimit-Limit: 30</div>
+  </div>
+</section>
+
+<section class="flood violet" id="models" aria-labelledby="m-h">
+  <div class="wrap">
+    <p class="label">multi-model failover</p>
+    <h2 class="big" id="m-h">إذا واحد وكع، اللي بعده يكمل.</h2>
+    <p class="lead">المحاولة تتكرر بانتظار يتضاعف، وبعدين تنتقل للموديل اللي بعده. وإذا رجع JSON مكسور، يتصلح قبل لا يوصل للمنطق.</p>
+    <div class="models" id="mods">
+      <div class="model"><small>محلي، منفذ 1234</small><b>LM Studio</b>أو Ollama. ولا بايت يطلع من جهازك.</div>
+      <div class="model"><small>سحابي</small><b>Gemini Flash</b>اختياري، بمفتاحك.</div>
+      <div class="model"><small>سحابي</small><b>Groq</b>اختياري، بمفتاحك.</div>
+    </div>
+    <p style="margin-top:18px"><button class="btn" id="fail" type="button" style="background:#fff;color:var(--violet2)">طفّي الموديل الشغال</button> <span id="failMsg" aria-live="polite"></span></p>
+  </div>
+</section>
+
+<section class="flood paper" id="tests" aria-labelledby="t-h">
+  <div class="wrap">
+    <p class="label">tests · honest numbers</p>
+    <h2 class="big" id="t-h">الأرقام مثل ما هي.</h2>
+    <p class="lead">المشروع ينشر الاختبارات الفاشلة ويا الناجحة. الفاشلة مكتوبة بالـREADME، مو مخفية.</p>
+    <div class="tests">
+      <div><b>318</b>اختبار</div>
+      <div><b>65</b>مجموعة</div>
+      <div><b>297</b>ناجح</div>
+      <div><b>21</b>فاشل</div>
+    </div>
+    <div class="meter" aria-label="297 من 318 ناجح"><i style="width:93.4%;background:#14a088"></i><i style="width:6.6%;background:#c0392b"></i></div>
+    <p style="margin-top:28px"><a class="btn" href="./" style="background:#1b1a14;color:var(--paper)">ارجع وجرّب فاي</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="honest">عرض توضيحي بالمتصفح. ماكو محفظة حقيقية ولا فلوس حقيقية.</p>
+  <p>فاي (VI) مشروع محمد فراس ثامر، برخصة AGPL-3.0. الكود: <a href="https://github.com/double-u9/VI">github.com/double-u9/VI</a></p>
+</footer>
+<script src="seeds.js"></script>
+<script src="core.js"></script>
+<script src="how.js"></script>
+</body>
+</html>

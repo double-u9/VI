@@ -1,155 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فاي • VI | وكيل مالي يحچي عراقي</title>
-<meta name="description" content="VI is an AI wallet agent for Iraqi digital wallets. It understands Iraqi Arabic, and every transfer or bill payment waits for a slide-to-confirm before the backend touches the balance.">
-<meta name="theme-color" content="#062a22">
-<link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فاي · VI — وكيل محفظة يحچي عراقي</title>
+<meta name="description" content="فاي (VI): وكيل ذكاء اصطناعي للمحفظة الرقمية يفهم اللهجة العراقية. الموديل يحچي، والدفتر يحسب. جرّب المحلل بالمتصفح، واسحب للتأكيد، وشوف الوصل.">
+<meta name="theme-color" content="#04100c">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فاي · VI — وكيل محفظة يحچي عراقي">
+<meta property="og:description" content="دزله 50 ألف لحسين. الموديل يفهم، والدفتر يحسب، وانت تسحب حتى تأكد.">
+<meta property="og:image" content="https://double-u9.github.io/VI/img/og.png">
+<meta property="og:url" content="https://double-u9.github.io/VI/">
+<meta property="og:locale" content="ar_IQ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://double-u9.github.io/VI/img/og.png">
+<link rel="preload" href="fonts/alex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="top">
-  <a class="brand" href="#"><img src="img/logo.png" alt="" width="34" height="34"><span>فاي <b>VI</b></span></a>
-  <nav>
-    <a href="#talk">اللهجة</a>
-    <a href="#safe">الأمان</a>
-    <a href="#flow">مسار التحويل</a>
-    <a href="#run">التشغيل</a>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="bar" id="bar">
+  <a class="brand" href="./" aria-label="فاي، الصفحة الرئيسية"><img src="img/knot.webp" alt="" width="34" height="34"><b>فاي</b><small>VI</small></a>
+  <nav aria-label="أقسام">
+    <a class="hide-s" href="#slide">اسحب</a>
+    <a class="hide-s" href="#ledger">الدفتر</a>
+    <a href="how.html">من جوه</a>
+    <button class="pill" id="sound" aria-pressed="false" type="button"><i></i><span>الصوت</span></button>
   </nav>
-  <a class="gh" href="https://github.com/double-u9/VI">GitHub</a>
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="hero-copy">
-    <p class="kicker">Autonomous Iraqi AI wallet agent</p>
-    <h1>دزله، سدد، شكد رصيدي؟<br><span>فاي يفتهمك.</span></h1>
-    <p class="lead">فاي وكيل ذكي للمحافظ الإلكترونية، يحچي باللهجة العراقية ويحول ويسدد الفواتير. الموديل يفهم الطلب بس، والحساب والخصم يصير بالباكند، وما يتحرك فلس قبل ما تسحب للتأكيد.</p>
-    <p class="lead en" lang="en" dir="ltr">An AI agent for Iraqi digital wallets. The language model reads the request; a deterministic backend does the money, and nothing moves until you slide to confirm.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/double-u9/VI">شوف الكود</a>
-      <a class="btn" href="https://youtu.be/_j8VTApsbYo">فيديو العرض</a>
-    </div>
-    <ul class="notes">
-      <li><b>3</b> مزودات موديل مع تبديل تلقائي</li>
-      <li><b>0.88</b> عتبة السحب للتأكيد</li>
-      <li><b>IQD ⇄ USD</b> عملتين</li>
-    </ul>
+<!-- 1. the instrument -->
+<section class="hero" id="top" aria-labelledby="say-label">
+  <canvas id="knot" aria-hidden="true"></canvas>
+  <p class="kick"><span class="dot"></span><span id="say-label">احچي وياه عراقي. هسه، بالمتصفح.</span></p>
+  <div class="say-wrap" id="sayWrap">
+    <textarea id="say" rows="1" spellcheck="false" autocomplete="off" aria-label="اكتب طلبك باللهجة العراقية" placeholder="دزله 50 ألف لحسين"></textarea>
   </div>
+  <div class="hero-tools">
+    <button class="btn mic ghost" id="mic" type="button" aria-label="احچي بالمايك" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <button class="btn ghost" id="clear" type="button">امسح واكتب انت</button>
+    <button class="btn ghost" id="speak" type="button" hidden>اسمع الرد</button>
+  </div>
+  <div class="decode" aria-live="polite">
+    <div class="cell" id="cIntent"><small>شنو يريد</small><strong>…</strong><em></em></div>
+    <div class="cell" id="cAmt"><small>شكد</small><strong>…</strong><em></em></div>
+    <div class="cell" id="cTo"><small>لمن</small><strong>…</strong><em></em></div>
+  </div>
+  <div class="reply" id="reply" aria-live="polite"><img src="img/knot.webp" alt=""><p id="replyText">اكتب أي جملة، وفاي يفكها كدامك.</p></div>
+  <div class="cands" id="cands"></div>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="chips" id="chips" role="list" aria-label="جمل تجربها"></div>
+  <p class="hero-note">التحليل هنا يشتغل كله بجهازك: نسخة من مصنّف النوايا الحقيقي مال المشروع (n-grams وتشابه جيب التمام)، ويا قواعد مبسطة للمبلغ والاسم. ماكو سيرفر، ماكو فلوس.</p>
+</section>
 
-  <div class="phone" aria-label="عرض توضيحي لمحادثة مع فاي">
-    <div class="phone-top"><img src="img/bot.webp" alt="" width="30" height="30"><div><b>فاي</b><small>عرض توضيحي، مو محفظة حقيقية</small></div><span class="bal" id="bal">رصيدك 420,000 د.ع</span></div>
-    <div class="chat" id="chat" aria-live="polite"></div>
-    <div class="slider" id="slider" hidden>
-      <div class="track" id="track" role="slider" tabindex="0" aria-label="اسحب لتأكيد التحويل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="fill" id="fill"></div>
-        <span class="track-label">اسحب لتأكيد التحويل</span>
-        <div class="knob" id="knob">‹</div>
+<!-- 2. model talks, ledger counts -->
+<section class="flood lime" id="brain" aria-labelledby="brain-h">
+  <div class="wrap">
+    <p class="label">LLM ≠ calculator</p>
+    <h2 class="giant reveal" id="brain-h">الموديل يحچي.<br>الدفتر يحسب.</h2>
+    <p class="lead reveal">بفاي، الذكاء الاصطناعي ما يجمع ولا يطرح ولا يلمس الرصيد. يكتب جوابه، ويخبي جوه علامة <b>DB_ACTION</b>. محلل البث يكص العلامة قبل ما توصل لشاشتك، والخادم هو اللي ينفذ العملية بقاعدة SQLite وبترتيب ثابت.</p>
+    <div class="stream reveal">
+      <div class="pane raw"><h3>اللي يطلع من الموديل</h3><pre id="sRaw"></pre></div>
+      <div class="pane screen"><h3>اللي يوصل لشاشتك</h3><p id="sScreen"></p></div>
+      <div class="pane act"><h3>اللي يستلمه الخادم</h3><pre id="sAct">…</pre></div>
+    </div>
+    <div class="stream-foot"><button class="btn" id="sPlay" type="button">شغّل البث مرة ثانية</button><span>نفس فكرة <code>streamParser.js</code>: نافذة منزلقة تمسك نص العلامة لحد ما تتأكد منه.</span></div>
+  </div>
+</section>
+
+<!-- 3. slide -->
+<section class="flood violet" id="slide" aria-labelledby="slide-h">
+  <div class="wrap">
+    <p class="label">slide to confirm · 0.88</p>
+    <h2 class="giant reveal" id="slide-h">لا تضغط.<br>اسحب.</h2>
+    <p class="lead reveal">ولا عملية تصير من أول جملة. فاي يحضّر العملية بس، وانت تأكد بالسحب. إذا تركت الإصبع قبل 88% من الطريق، يرجع مكانه وما ينقص شي.</p>
+    <div class="pickers">
+      <div><p class="picker-title">دز لـ</p><div class="people" id="people"></div></div>
+      <div><p class="picker-title">بالورقة</p><div class="wheel" id="wheel" aria-label="مبالغ جاهزة"></div></div>
+    </div>
+    <div class="card" id="card" aria-live="polite">
+      <div class="row">
+        <div class="avatar" id="cAv">ح</div>
+        <div><h3 id="cName">حسين</h3><span class="badge"><i></i><i></i>فاي باي</span></div>
+        <span class="hv">حماية المبالغ الكبيرة</span>
       </div>
+      <div class="amt"><span class="num" id="cAmount">50,000</span> <small>د.ع</small></div>
+      <div class="usd">≈ $<span id="cUsd">32.68</span></div>
+      <ul class="items" id="cItems" hidden></ul>
+      <p class="guard" id="cGuard">المبلغ المطلوب أكبر من رصيدك المتاح</p>
+      <div class="track" id="track" role="group" aria-label="اسحب لتأكيد التحويل">
+        <div class="fill" id="fill"></div>
+        <div class="mark" id="mark" style="inset-inline-start:88%"><span>0.88</span></div>
+        <div class="txt" id="trackTxt">اسحب لتأكيد التحويل</div>
+        <div class="thumb" id="thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="اسحب لليسار للتأكيد، أو اضغط مسافة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </div>
+      </div>
+      <p class="slide-meta" id="slideMeta">بالكيبورد: مسافة أو Enter.</p>
     </div>
-    <div class="composer"><span id="typing">اكتب رسالة…</span><button type="button" id="replay" aria-label="إعادة العرض">↺</button></div>
+    <div class="after"><button class="btn ghost" id="cancel" type="button" style="color:#fff;border-color:rgba(255,255,255,.35)">بطلت، الغي العملية</button></div>
   </div>
 </section>
 
-<section class="notes-strip" aria-hidden="true">
-  <div class="chips-run">
-    <span>250</span><span>500</span><span>1,000</span><span>5,000</span><span>10,000</span><span>25,000</span><span>50,000</span>
-    <span>250</span><span>500</span><span>1,000</span><span>5,000</span><span>10,000</span><span>25,000</span><span>50,000</span>
-  </div>
-</section>
-
-<section id="talk" class="talk">
-  <div class="sec-head">
-    <p class="kicker">Iraqi dialect, understood</p>
-    <h2>سولف مثل ما تسولف ويا صديقك</h2>
-    <p>اختار جملة، وشوف شلون يفهمها فاي ويش يسوي بيها. هاي أمثلة من README المشروع.</p>
-  </div>
-  <div class="talk-grid">
-    <div class="phrases" role="list" id="phrases"></div>
-    <div class="intent" id="intent" aria-live="polite">
-      <p class="intent-say" id="isay"></p>
-      <p class="intent-tag" id="itag" dir="ltr"></p>
-      <p class="intent-do" id="ido"></p>
+<!-- 4. ledger + receipt -->
+<section id="ledger" aria-labelledby="ledger-h">
+  <div class="wrap">
+    <p class="label">ledger · receipt · audit</p>
+    <h2 class="big reveal" id="ledger-h">كل فلس إله وصل.</h2>
+    <p class="lead reveal muted">بالمشروع الحقيقي كل عملية تنكتب بمعاملة SQLite وحدة (WAL)، بمعرّف فريد، وتنضاف لسجل تدقيق ما ينمسح. هنا نفس الشكل، بس بذاكرة المتصفح.</p>
+    <div class="ledger-grid">
+      <div>
+        <div class="balance">
+          <small class="muted">الرصيد التجريبي</small>
+          <div class="big" id="bal">3,000,000</div>
+          <div class="toggle" role="group" aria-label="العملة"><button type="button" aria-pressed="true" data-cur="iqd">دينار</button><button type="button" aria-pressed="false" data-cur="usd">دولار</button></div>
+          <div class="rate">100$ = 153,000 IQD</div>
+          <div class="pulse">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" stroke="rgba(255,255,255,.08)"/><circle id="d1" cx="21" cy="21" r="15.9" stroke="#d6f23a" stroke-dasharray="0 100"/><circle id="d2" cx="21" cy="21" r="15.9" stroke="#14a088" stroke-dasharray="0 100"/></svg>
+            <div class="legend">
+              <div class="toggle" role="group" aria-label="نوع العرض"><button type="button" aria-pressed="true" data-view="spent">المصروف الفعلي</button><button type="button" aria-pressed="false" data-view="owed">الالتزامات المستحقة</button></div>
+              <p><i id="l1c" style="background:#d6f23a"></i><span id="l1">تحويلات</span></p>
+              <p><i id="l2c" style="background:#14a088"></i><span id="l2">فواتير</span></p>
+            </div>
+          </div>
+          <p class="advice" id="advice"></p>
+          <button class="btn" id="payAll" type="button">سدّد كل الفواتير دفعة وحدة</button>
+        </div>
+        <ul class="rows" id="rows"><li class="empty" style="display:block;animation:none">بعدك ما سويت ولا حركة. اسحب البطاقة فوك.</li></ul>
+        <p><button class="btn ghost" id="resetW" type="button">رجّع الرصيد من جديد</button></p>
+      </div>
+      <div id="receiptBox"></div>
     </div>
   </div>
 </section>
 
-<section id="safe" class="safe">
-  <div class="sec-head">
-    <p class="kicker">Zero-trust money</p>
-    <h2>الذكاء الاصطناعي ما يلمس الفلوس</h2>
-    <p>المشروع مبني على سبع ركائز. الموديل يقترح، والباكند يتحقق ويحسب ويكتب.</p>
-  </div>
-  <ol class="pillars">
-    <li><b>فصل حتمي</b><span>الموديل ما يحسب رصيد ولا يغير سجل. كل تحويل وفاتورة يمر على state machine بالباكند.</span><em lang="en">Deterministic core</em></li>
-    <li><b>SQLite WAL و ACID</b><span>كل عملية بـ transaction ترجع كلها إذا فشلت، ولكل عملية UUID خاص.</span><em lang="en">Atomic ledger</em></li>
-    <li><b>مصنف نوايا محلي</b><span>n-grams وتشابه cosine بدون مكتبات، على أمثلة من اللهجة العراقية.</span><em lang="en">Local intent classifier</em></li>
-    <li><b>بث SSE</b><span>الكلام يوصل حرف حرف، والوسوم التقنية تنشال قبل ما توصل للشاشة.</span><em lang="en">Streaming with hidden markup</em></li>
-    <li><b>Token bucket</b><span>تحديد سرعة الطلبات، وكل تبويب بالمتصفح إله جلسة منفصلة.</span><em lang="en">Rate limiting &amp; session isolation</em></li>
-    <li><b>تبديل الموديلات</b><span>محلي عن طريق LM Studio أو Ollama، أو Gemini، أو Groq، ويا إعادة محاولة وتصليح JSON.</span><em lang="en">Multi-model failover</em></li>
-    <li><b>لهجة وتأكيد باللمس</b><span>"دزله"، "طير خمسين"، "صفّيلي النت"، ويا سحب للتأكيد وصوت ViHaptics.</span><em lang="en">Dialect + tactile consent</em></li>
-  </ol>
+<!-- 5. dialect wall -->
+<section class="wall" id="words" aria-labelledby="words-h">
+  <div class="wrap"><p class="label">iraqi dialect</p><h2 class="big reveal" id="words-h">يفهمك مثل ما تحچي.</h2><p class="lead muted reveal">جمل من جدول اللهجة بالمشروع. اضغط أي وحدة وجربها فوك.</p></div>
+  <div class="marq" id="m1"></div>
+  <div class="marq rev" id="m2"></div>
 </section>
 
-<section id="flow" class="flow">
-  <div class="sec-head">
-    <p class="kicker">Life of a transfer</p>
-    <h2>من "دزله" لحد الإيصال</h2>
+<!-- 6. guardrails -->
+<section class="flood paper" id="guard" aria-labelledby="guard-h">
+  <div class="wrap">
+    <p class="label">deterministic guardrails</p>
+    <h2 class="giant reveal" id="guard-h">تسع أقفال.</h2>
+    <p class="lead reveal">الموديل يقدر يغلط بالكلام. بس ما يقدر يخترع رصيد، ولا رقم تلفون، ولا عملية.</p>
+    <ol class="doors">
+      <li><b>ما يحسب.</b><span>الرصيد والفواتير تنقرى من القاعدة بس. <code>walletService.js</code></span></li>
+      <li><b>ما يخترع أرقام.</b><span>رقم التلفون لازم يكون مكتوب حرفياً بكلامك. <code>extractUserPhoneCandidates</code></span></li>
+      <li><b>خطوتين للموافقة.</b><span>العملية تتحضّر بالذاكرة، وما تتنفذ إلا بسحب فوك 88% أو موافقة صريحة.</span></li>
+      <li><b>أرقام صحيحة بس.</b><span>المبلغ عدد صحيح ومن 250 دينار وفوك. لا كسور ولا سالب.</span></li>
+      <li><b>ما ينزل تحت الصفر.</b><span>الرصيد يتفحص قبل ما تنكتب المعاملة.</span></li>
+      <li><b>ما ينخصم مرتين.</b><span>نفس الطلب يرجع نفس الوصل إذا انعاد.</span></li>
+      <li><b>دلو التوكنز.</b><span>30 طلب، ويتعبى 30 بالدقيقة. الزايد ياخذ 429.</span></li>
+      <li><b>كذبة الدفع تنمسك.</b><span>إذا الموديل كال "دزيتها" بدون علامة تنفيذ حقيقية، تنكشف.</span></li>
+      <li><b>سجل ما ينمسح.</b><span>كل عملية مالية تنضاف لسجل التدقيق. <code>auditLogger.js</code></span></li>
+    </ol>
+    <p style="margin-top:28px"><a class="btn" href="how.html" style="background:#1b1a14;color:var(--paper)">شوف شلون يشتغل من جوه</a></p>
   </div>
-  <ol class="steps">
-    <li><span class="n">١</span><b>الطلب</b><p>نص أو صوت باللهجة، ويا رقم يمنع تكرار الطلب.</p></li>
-    <li><span class="n">٢</span><b>النية والمبلغ</b><p>القواعد والمصنف يطلعون النية، و"خمسين ورقة" تصير 50,000.</p></li>
-    <li><span class="n">٣</span><b>جهة الاتصال</b><p>إذا أكثر من "أحمد"، يطلع خيارات وينتظر تختار.</p></li>
-    <li><span class="n">٤</span><b>التدريج</b><p>التحويل ينحفظ معلّق، ويتفحص الرصيد والحد الأدنى 250 د.ع.</p></li>
-    <li><span class="n">٥</span><b>السحب للتأكيد</b><p>لازم تعبر 88%. فوق 100,000 د.ع تطلع شارة أمان إضافية.</p></li>
-    <li><span class="n">٦</span><b>الكتابة</b><p>Transaction واحد بـ SQLite، وسجل تدقيق، وإيصال.</p></li>
-  </ol>
 </section>
 
-<section class="models">
-  <div class="sec-head">
-    <p class="kicker">Model failover chain</p>
-    <h2>إذا وگف واحد، يكمل غيره</h2>
-  </div>
-  <div class="chain" dir="ltr">
-    <div class="node local"><b>Local</b><small>LM Studio / Ollama · no data leaves the machine</small></div>
-    <i aria-hidden="true">⇄</i>
-    <div class="node"><b>Gemini Flash</b><small>cloud reasoning</small></div>
-    <i aria-hidden="true">⇄</i>
-    <div class="node"><b>Groq</b><small>fast cloud inference</small></div>
-  </div>
-  <p class="center">ويا exponential backoff وحلقة تصليح للـ JSON إذا الموديل رجّع رد خربان.</p>
-</section>
-
-<section class="stack">
-  <div class="sec-head"><p class="kicker">Built with</p><h2>شنو مستخدم</h2></div>
-  <ul class="tags" dir="ltr">
-    <li>Node.js</li><li>Express 5</li><li>better-sqlite3 (WAL)</li><li>OpenAI-compatible API</li><li>LM Studio</li><li>Ollama</li><li>Gemini</li><li>Groq</li><li>Server-Sent Events</li><li>Web Speech (ar-IQ)</li><li>Web Audio API</li><li>Vanilla JS · HTML · CSS</li>
-  </ul>
-</section>
-
-<section id="run" class="run">
-  <div class="sec-head"><p class="kicker">Run it locally</p><h2>شغّله على جهازك</h2><p>تحتاج Node.js 20 أو 22 (LTS). إذا تشغل LM Studio محلياً، ما تحتاج أي مفتاح API.</p></div>
-  <div class="term" dir="ltr">
-    <button class="copy" type="button" data-copy="cmds">Copy</button>
-<pre id="cmds">git clone https://github.com/double-u9/VI.git
+<!-- 7. run it -->
+<section id="run" aria-labelledby="run-h">
+  <div class="wrap">
+    <p class="label">run it yourself</p>
+    <h2 class="big reveal" id="run-h">شغّله عندك.</h2>
+    <p class="lead muted">ويا LM Studio على جهازك (منفذ 1234) ما تحتاج ولا مفتاح سحابي، وما تطلع بياناتك برّه.</p>
+    <div class="code" id="code"><button class="btn ghost copy" type="button" id="copy">انسخ</button><span class="c"># Node 20 or 22 LTS</span>
+git clone https://github.com/double-u9/VI.git
 cd VI
 npm install
-cp .env.example .env      # PowerShell: Copy-Item .env.example .env
-npm start                 # http://localhost:3000</pre>
+cp .env.example .env
+npm start
+<span class="c"># then open http://localhost:3000</span></div>
+    <div class="facts">
+      <div class="fact"><b>محلي أو سحابي</b>LM Studio أو Ollama، أو Gemini Flash وGroq، ويتحول للي بعده إذا واحد وكع.</div>
+      <div class="fact"><b>صوت عراقي</b>تعرّف على الكلام بالمتصفح، وقراءة الرد بصوت عربي.</div>
+      <div class="fact"><b>318 اختبار</b>297 ناجح و21 فاشل، والفاشلة مكتوبة بصراحة بالـREADME.</div>
+    </div>
+    <div class="big-links">
+      <a href="https://github.com/double-u9/VI">الكود <span>GitHub</span></a>
+      <a href="how.html">من جوه <span>المصنّف، البث، الحدود</span></a>
+    </div>
   </div>
-  <p class="small">بالـ LM Studio: نزّل Qwen2.5-7B-Instruct أو Llama-3.1-8B-Instruct، وشغّل السيرفر على المنفذ 1234. التفاصيل الكاملة بالـ README.</p>
 </section>
 </main>
 
 <footer>
-  <p>فاي • VI، من صنع محمد فراس ثامر. الترخيص AGPL-3.0.</p>
-  <p lang="en" dir="ltr">The chat on this page is a scripted demo. It is not a real wallet and sends nothing.</p>
-  <p><a href="https://github.com/double-u9/VI">github.com/double-u9/VI</a></p>
+  <p class="honest">هذا الموقع عرض توضيحي. ماكو محفظة حقيقية ولا فلوس حقيقية، والأسماء والأرصدة بيانات تجريبية من المشروع نفسه.</p>
+  <p>فاي (VI) مشروع محمد فراس ثامر، برخصة AGPL-3.0. الخطوط: Alexandria وIBM Plex Sans Arabic برخصة OFL.</p>
 </footer>
-<script src="script.js"></script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="seeds.js"></script>
+<script src="core.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
