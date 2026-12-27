@@ -18,7 +18,7 @@
 [![Voice Engine](https://img.shields.io/badge/Voice_Engine-Hybrid_Neural_TTS_%7C_ViHaptics-8b5cf6?style=for-the-badge&logo=google&logoColor=white)](#7-procedural-web-audio-api-haptic-sound-synthesizer-vihaptics)
 [![Currency](https://img.shields.io/badge/Currency-Dual_(IQD_⇄_USD)-f59e0b?style=for-the-badge)](#15-dual-currency-financial-converter--live-micro-calculator-popover-iqd--usd)
 [![Rate Limiter](https://img.shields.io/badge/Rate_Limiter-Token_Bucket_Algorithm-dc2626?style=for-the-badge)](#6-algorithmic-token-bucket-rate-limiting--burst-protection)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -918,7 +918,7 @@ VI/
 ├── 📄 wallet_db_schema.json            # Formal JSON Schema defining wallet data models
 ├── 📄 package.json                     # Project dependencies and test runner scripts
 ├── 📄 package-lock.json                # Locked dependency tree
-├── 📄 LICENSE                          # MIT Open Source License
+├── 📄 LICENSE                          # AGPL-3.0 Open Source License
 └── 📄 README.md                        # Comprehensive technical documentation
 ```
 
@@ -1619,7 +1619,9 @@ Each tab generates a distinct session UUID stored in `sessionStorage` and transm
 
 ### 📜 License
 
-This project is open-source under the **[MIT License](LICENSE)**.
+This project is open-source under the **[GNU Affero General Public License v3.0](LICENSE)**.
+
+Copyright (C) 2026 Mohammed Firas
 
 <div align="center">
 
